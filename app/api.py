@@ -2,6 +2,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from ai_engine import ask_ai
+from app.routes.complaints import router as complaints_router
 
 # Create the FastAPI application FIRST
 app = FastAPI(
@@ -9,6 +10,9 @@ app = FastAPI(
     description="Backend for CivicVoice AI",
     version="1.1.0"
 )
+
+app.include_router(complaints_router)
+
 
 
 class ChatRequest(BaseModel):
